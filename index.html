@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>My Telegram Mini App</title>
+
+    <!-- Библиотека Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<h1>Привет! Это Mini App 👋</h1>
+
+<button onclick="sendData()">Отправить данные боту</button>
+
+<script>
+    const tg = window.Telegram.WebApp;
+
+    // разворачиваем Mini App на весь экран
+    tg.expand();
+
+    function sendData() {
+        tg.sendData(JSON.stringify({
+            action: "hello",
+            text: "Я из Mini App"
+        }));
+    }
+</script>
+
+</body>
+</html>
